@@ -12,19 +12,19 @@ dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 // Grouping configurations prevents scattering process.env calls across the codebase,
 // making it trivial to validate required variables or inject mocks in tests.
 export const config = {
-  env: process.env.NODE_ENV || 'development',
+  env: process.env.NODE_ENV,
   port: parseInt(process.env.PORT || '5000', 10),
-  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
+  clientUrl: process.env.CLIENT_URL,
 
   database: {
-    uri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/flowdesk',
+    uri: process.env.MONGODB_URI,
   },
 
   jwt: {
-    accessSecret: process.env.JWT_ACCESS_SECRET || 'dev_access_fallback_secret',
-    accessExpiresIn: process.env.JWT_ACCESS_EXPIRES_IN || '15m',
-    refreshSecret: process.env.JWT_REFRESH_SECRET || 'dev_refresh_fallback_secret',
-    refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '7d',
+    accessSecret: process.env.JWT_ACCESS_SECRET ,
+    accessExpiresIn: process.env.JWT_ACCESS_EXPIRES_IN,
+    refreshSecret: process.env.JWT_REFRESH_SECRET ,
+    refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN ,
   },
 
   paystack: {
@@ -45,7 +45,7 @@ export const config = {
 
   email: {
     resendApiKey: process.env.RESEND_API_KEY,
-    from: process.env.EMAIL_FROM || 'FlowDesk <onboarding@resend.dev>',
+    from: process.env.EMAIL_FROM,
   },
 };
 
