@@ -1,7 +1,12 @@
 import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-// Load environment variables early before any other module imports configuration
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Load environment variables explicitly from server/.env regardless of working directory
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 // Centralized application configuration object.
 // Grouping configurations prevents scattering process.env calls across the codebase,
@@ -39,11 +44,8 @@ export const config = {
   },
 
   email: {
-    host: process.env.SMTP_HOST || 'smtp.mailtrap.io',
-    port: parseInt(process.env.SMTP_PORT || '2525', 10),
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-    from: process.env.EMAIL_FROM || 'FlowDesk <noreply@flowdesk.app>',
+    resendApiKey: process.env.RESEND_API_KEY,
+    from: process.env.EMAIL_FROM || 'FlowDesk <onboarding@resend.dev>',
   },
 };
 

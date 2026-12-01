@@ -1,5 +1,6 @@
 import User from '../models/User.js';
 import RefreshToken from '../models/RefreshToken.js';
+import { EmailService } from './email.service.js';
 import { AppError } from '../utils/appError.js';
 import {
   generateAccessToken,
@@ -46,6 +47,11 @@ export class AuthService {
       workspace: workspace._id,
       role: 'OWNER',
       title: 'Founder / Owner',
+    });
+
+    // Send welcome email asynchronously via Resend (don't block registration if email fails)
+    EmailService.sendWelcomeEmail({ to: user.email, name: user.name }).catch((err) => {
+      console.warn('[EmailService] Welcome email failed:', err.message);
     });
 
     return user;
@@ -167,8 +173,13 @@ export class AuthService {
     const resetToken = user.createPasswordResetToken();
     await user.save({ validateBeforeSave: false });
 
-    // In a full production setup with SMTP, an email is dispatched here.
-    // For local development, we return the token if in dev mode to facilitate testing.
+    // Dispatch password reset email via Resend
+    await EmailService.sendPasswordResetEmail({
+      to: user.email,
+      name: user.name,
+      resetToken,
+    });
+
     return {
       message: 'Password reset link dispatched.',
       resetToken: process.env.NODE_ENV === 'development' ? resetToken : undefined,
